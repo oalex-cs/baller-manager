@@ -1,5 +1,6 @@
 // Serviço de jogo — regras e orquestração sobre o Prisma.
 // Chamado pelos Route Handlers. Todas as funções rodam no servidor.
+import { Prisma } from "@prisma/client";
 import { prisma } from "./prisma";
 import { newLeagueCode, newToken } from "./tokens";
 import { generateFixtures, totalRounds } from "./fixtures";
@@ -378,14 +379,27 @@ export async function advanceRound(code: string, hostToken: string) {
     },
   });
 
-  // acumuladores de deltas por SquadPlayer.id
+  if (fixtures.length === 0) throw new GameError("Rodada já processada", 409);
+
+  const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
+  const ops: Prisma.PrismaPromise<unknown>[] = [];
+
+  // classificação incremental sobre o estado atual dos times (derivada só desta rodada)
+  const stats = new Map(
+    league.teams.map((t) => [
+      t.id,
+      { played: t.played, won: t.won, drawn: t.drawn, lost: t.lost, gf: t.goalsFor, ga: t.goalsAgainst, points: t.points },
+    ]),
+  );
+
   const played = new Set<string>(); // titulares que jogaram
   const goalsBy = new Map<string, number>();
   const yellowsBy = new Map<string, number>();
   const redsBy = new Map<string, number>();
   const injuries = new Map<string, number>(); // id -> injuredUntil
-  const formDelta = new Map<string, number>(); // por time -> aplicado ao elenco
-  const teamResult = new Map<string, "W" | "D" | "L">();
+  const formByTeam = new Map<string, number>(); // delta de forma por time
+  const squadRows: { row: SquadRow; teamId: string }[] = [];
+  const participating = new Set<string>();
 
   for (const fx of fixtures) {
     const home = buildEngineTeam(
@@ -396,14 +410,14 @@ export async function advanceRound(code: string, hostToken: string) {
       fx.awayTeamId, fx.awayTeam.club.shortName, fx.awayTeam.squad as SquadRow[],
       parseIds(fx.awayTeam.starterIds), fx.awayTeam.formation, parseTactics(fx.awayTeam.tactics), round,
     );
-
     const result = simulateMatch(home.engine, away.engine, makeRng(`${league.id}:${round}:${fx.id}`));
 
-    // persiste o placar/eventos
-    await prisma.fixture.update({
-      where: { id: fx.id },
-      data: { played: true, homeGoals: result.homeGoals, awayGoals: result.awayGoals, events: JSON.stringify(result.events) },
-    });
+    ops.push(
+      prisma.fixture.update({
+        where: { id: fx.id },
+        data: { played: true, homeGoals: result.homeGoals, awayGoals: result.awayGoals, events: JSON.stringify(result.events) },
+      }),
+    );
 
     home.starterSet.forEach((id) => played.add(id));
     away.starterSet.forEach((id) => played.add(id));
@@ -415,97 +429,64 @@ export async function advanceRound(code: string, hostToken: string) {
       else if (ev.type === "injury") injuries.set(ev.playerId, round + 1 + (hashSeed(fx.id + ev.playerId) % 3));
     }
 
-    // resultado por time (para forma/moral)
-    const hr = result.homeGoals > result.awayGoals ? "W" : result.homeGoals < result.awayGoals ? "L" : "D";
-    const ar = hr === "W" ? "L" : hr === "L" ? "W" : "D";
-    teamResult.set(fx.homeTeamId, hr as "W" | "D" | "L");
-    teamResult.set(fx.awayTeamId, ar as "W" | "D" | "L");
-    formDelta.set(fx.homeTeamId, hr === "W" ? 8 : hr === "D" ? 1 : -6);
-    formDelta.set(fx.awayTeamId, ar === "W" ? 8 : ar === "D" ? 1 : -6);
+    // classificação e forma
+    const hg = result.homeGoals, ag = result.awayGoals;
+    const h = stats.get(fx.homeTeamId)!, a = stats.get(fx.awayTeamId)!;
+    h.played++; a.played++; h.gf += hg; h.ga += ag; a.gf += ag; a.ga += hg;
+    if (hg > ag) { h.won++; h.points += 3; a.lost++; formByTeam.set(fx.homeTeamId, 8); formByTeam.set(fx.awayTeamId, -6); }
+    else if (hg < ag) { a.won++; a.points += 3; h.lost++; formByTeam.set(fx.homeTeamId, -6); formByTeam.set(fx.awayTeamId, 8); }
+    else { h.drawn++; a.drawn++; h.points += 1; a.points += 1; formByTeam.set(fx.homeTeamId, 1); formByTeam.set(fx.awayTeamId, 1); }
+
+    participating.add(fx.homeTeamId); participating.add(fx.awayTeamId);
+    for (const sp of fx.homeTeam.squad as SquadRow[]) squadRows.push({ row: sp, teamId: fx.homeTeamId });
+    for (const sp of fx.awayTeam.squad as SquadRow[]) squadRows.push({ row: sp, teamId: fx.awayTeamId });
   }
 
-  // ----- aplica deltas aos jogadores de TODOS os times que jogaram nesta rodada -----
-  const teamIdsThisRound = new Set<string>();
-  fixtures.forEach((f) => { teamIdsThisRound.add(f.homeTeamId); teamIdsThisRound.add(f.awayTeamId); });
-
-  const allSquad = await prisma.squadPlayer.findMany({
-    where: { teamId: { in: [...teamIdsThisRound] } },
-  });
-
-  const clamp = (n: number, lo = 0, hi = 100) => Math.max(lo, Math.min(hi, n));
-
-  for (const sp of allSquad) {
+  // deltas por jogador — usa os dados já carregados (sem query extra)
+  for (const { row: sp, teamId } of squadRows) {
     const startedNow = played.has(sp.id);
-    let fitness = sp.fitness;
-    if (startedNow) fitness = clamp(sp.fitness - 14);
-    else fitness = clamp(sp.fitness + 12);
-
-    const wasServing = sp.suspendedGames > 0; // estava suspenso nesta rodada
-    let suspended = sp.suspendedGames;
-    if (wasServing) suspended = Math.max(0, suspended - 1); // cumpriu um jogo
-
-    // cartões desta rodada
+    const fitness = clamp(startedNow ? sp.fitness - 14 : sp.fitness + 12);
+    let suspended = sp.suspendedGames > 0 ? sp.suspendedGames - 1 : 0; // cumpre um jogo se estava suspenso
     const newYellows = yellowsBy.get(sp.id) || 0;
     const newReds = redsBy.get(sp.id) || 0;
-    let yellows = sp.yellows + newYellows;
-    let addSusp = 0;
-    if (newYellows > 0 && Math.floor(yellows / 5) > Math.floor(sp.yellows / 5)) addSusp += 1; // a cada 5 amarelos
-    if (newReds > 0) addSusp += newReds; // vermelho = 1 jogo
-    suspended += addSusp;
-
+    const yellows = sp.yellows + newYellows;
+    if (newYellows > 0 && Math.floor(yellows / 5) > Math.floor(sp.yellows / 5)) suspended += 1; // a cada 5 amarelos
+    if (newReds > 0) suspended += newReds; // vermelho = 1 jogo
     const injuredUntil = injuries.has(sp.id) ? Math.max(sp.injuredUntil, injuries.get(sp.id)!) : sp.injuredUntil;
-
-    const fd = formDelta.get(sp.teamId) || 0;
+    const fd = formByTeam.get(teamId) || 0;
     const form = clamp(sp.form + (startedNow ? fd : Math.round(fd / 2)));
     const morale = clamp(sp.morale + Math.round(fd / 2));
-
-    await prisma.squadPlayer.update({
-      where: { id: sp.id },
-      data: {
-        fitness,
-        form,
-        morale,
-        suspendedGames: suspended,
-        yellows,
-        reds: sp.reds + newReds,
-        injuredUntil,
-        goals: sp.goals + (goalsBy.get(sp.id) || 0),
-        appearances: sp.appearances + (startedNow ? 1 : 0),
-      },
-    });
+    ops.push(
+      prisma.squadPlayer.update({
+        where: { id: sp.id },
+        data: {
+          fitness, form, morale,
+          suspendedGames: suspended,
+          yellows,
+          reds: sp.reds + newReds,
+          injuredUntil,
+          goals: sp.goals + (goalsBy.get(sp.id) || 0),
+          appearances: sp.appearances + (startedNow ? 1 : 0),
+        },
+      }),
+    );
   }
 
-  // ----- recalcula a classificação de todos os times a partir dos jogos disputados -----
-  await recomputeStandings(league.id);
+  // classificação — só os times que jogaram nesta rodada
+  for (const id of participating) {
+    const s = stats.get(id)!;
+    ops.push(
+      prisma.team.update({
+        where: { id },
+        data: { played: s.played, won: s.won, drawn: s.drawn, lost: s.lost, goalsFor: s.gf, goalsAgainst: s.ga, points: s.points },
+      }),
+    );
+  }
 
   const finished = round >= league.totalRounds;
-  await prisma.league.update({
-    where: { id: league.id },
-    data: { currentRound: round, status: finished ? "finished" : "active" },
-  });
+  ops.push(prisma.league.update({ where: { id: league.id }, data: { currentRound: round, status: finished ? "finished" : "active" } }));
 
+  // tudo numa única transação em lote (rápido e seguro no Postgres/Neon)
+  await prisma.$transaction(ops);
   return { round, finished, matches: fixtures.length };
-}
-
-async function recomputeStandings(leagueId: string) {
-  const teams = await prisma.team.findMany({ where: { leagueId } });
-  const stats = new Map(teams.map((t) => [t.id, { played: 0, won: 0, drawn: 0, lost: 0, gf: 0, ga: 0, points: 0 }]));
-  const fixtures = await prisma.fixture.findMany({ where: { leagueId, played: true } });
-  for (const f of fixtures) {
-    if (f.homeGoals == null || f.awayGoals == null) continue;
-    const h = stats.get(f.homeTeamId)!;
-    const a = stats.get(f.awayTeamId)!;
-    h.played++; a.played++;
-    h.gf += f.homeGoals; h.ga += f.awayGoals;
-    a.gf += f.awayGoals; a.ga += f.homeGoals;
-    if (f.homeGoals > f.awayGoals) { h.won++; h.points += 3; a.lost++; }
-    else if (f.homeGoals < f.awayGoals) { a.won++; a.points += 3; h.lost++; }
-    else { h.drawn++; a.drawn++; h.points += 1; a.points += 1; }
-  }
-  for (const [id, s] of stats) {
-    await prisma.team.update({
-      where: { id },
-      data: { played: s.played, won: s.won, drawn: s.drawn, lost: s.lost, goalsFor: s.gf, goalsAgainst: s.ga, points: s.points },
-    });
-  }
 }

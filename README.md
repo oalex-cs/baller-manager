@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ⚽ Craque Manager
 
-## Getting Started
+Manager de futebol **online multiplayer**, mobile-first, com **base de dados real** de times,
+ligas, jogadores e nações. Você e seus amigos assumem clubes reais na mesma liga, definem
+formação/escalação/tática e o motor simula as partidas rodada a rodada ao longo de uma temporada.
 
-First, run the development server:
+- **Online / remoto** — entra pelo link/código da liga, sem cadastro (identidade leve salva no aparelho).
+- **Sem senha** — apelido + código da liga. O host controla o avanço das rodadas.
+- **IA** — clubes sem técnico humano são controlados pela IA (dá pra jogar sozinho também).
+- **Mobile-first / PWA** — instalável no celular.
+
+## Como se joga
+1. **Criar liga** → escolha a competição (Brasileirão, Premier League, La Liga, Serie A, Bundesliga, Ligue 1).
+2. Compartilhe o **código** com os amigos; cada um **assume um clube** livre. O resto é IA.
+3. O **host inicia a temporada** (gera a tabela de jogos, returno duplo).
+4. Cada manager define **formação + escalação (XI) + tática** (mentalidade e ritmo).
+5. O **host clica “Simular próxima rodada”** → placares, classificação, artilharia, condição física,
+   cartões/suspensões e lesões são atualizados para todos.
+6. Repita até o fim → **campeão**. O estado persiste; volte quando quiser pelo link.
+
+## Stack
+- **Next.js 16** (App Router, TypeScript) + **Tailwind CSS 4**
+- **Prisma 6** + **SQLite** (dev) / **PostgreSQL** (produção)
+- **TanStack Query** (polling leve para “quase tempo real”)
+- Motor de partida próprio: **determinístico** (RNG semeado + Poisson), roda no servidor
+
+## Rodando localmente
+Pré-requisitos: Node 20+.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run db:push     # cria o schema no SQLite (prisma/dev.db)
+npm run db:seed     # popula a base real a partir de data/players.json
+npm run dev         # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Testes do motor de partida:
+```bash
+npm test
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Regerar a base real a partir do CSV bruto (opcional — o `data/players.json` já vem pronto):
+```bash
+# baixe o players_20.csv (link em "Base de dados") e rode:
+node scripts/build-data.mjs caminho/para/players.csv
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy (online, para jogar à distância)
+Recomendado: **Vercel** (app) + **Neon** (Postgres) — ambos com plano gratuito.
 
-## Learn More
+1. **Banco (Neon):** crie uma conta em [neon.tech](https://neon.tech), crie um projeto e copie a
+   **connection string** (`postgresql://...`).
+2. **Troque o provider para Postgres** em `prisma/schema.prisma`:
+   ```prisma
+   datasource db {
+     provider = "postgresql"   // era "sqlite"
+     url      = env("DATABASE_URL")
+   }
+   ```
+3. **Aplique o schema e semeie o Neon** (localmente, apontando para o banco novo):
+   ```bash
+   # PowerShell
+   $env:DATABASE_URL="postgresql://...neon..."; npm run db:push; npm run db:seed
+   ```
+4. **Deploy (Vercel):** importe o repositório em [vercel.com/new](https://vercel.com/new), adicione a
+   variável de ambiente **`DATABASE_URL`** (a mesma do Neon) e faça o deploy. O `postinstall` já roda
+   `prisma generate` no build.
+5. Abra a URL da Vercel, crie a liga e mande o link para os amigos. 🎉
 
-To learn more about Next.js, take a look at the following resources:
+> Observação: no ambiente serverless da Vercel o SQLite não persiste — por isso a produção usa Postgres.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Base de dados (fontes e créditos)
+- **Jogadores/atributos:** dataset estilo FC/FIFA (`players_20.csv`) — dados reais de jogador, clube, liga,
+  nação, posição, overall/potencial e atributos. Curado para Top-5 Europa + Brasileirão em
+  `data/players.json` (~113 clubes, ~2.5k jogadores).
+  Fonte: <https://raw.githubusercontent.com/ifrankandrade/data-visualization/main/datasets/players_20.csv>
+- **Domínio público (referência):** [openfootball](https://github.com/openfootball).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Limitações conhecidas
+- No dataset FC/FIFA, **alguns nomes do Brasileirão** vêm ofuscados (limitação de licença): atributos,
+  posições e clubes são reais, mas certos nomes são genéricos. As ligas europeias têm nomes reais.
+  Dá para melhorar futuramente com uma base brasileira dedicada.
 
-## Deploy on Vercel
+## Roadmap (profundidade extra)
+Mercado de transferências (lances entre amigos + agentes livres) · janelas de transferência · base/juniores
+e evolução de potencial · copas mata-mata · finanças/orçamento · multi-temporadas (acesso/rebaixamento) ·
+narração de partida ao vivo (SSE/realtime) · notificações · “liga dos sonhos” (clubes de competições
+diferentes na mesma tabela).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+Feito com Next.js. Dados de futebol usados para fins pessoais/educacionais.
