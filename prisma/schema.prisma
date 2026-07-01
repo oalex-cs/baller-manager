@@ -96,8 +96,11 @@ model Team {
   goalsFor      Int           @default(0)
   goalsAgainst  Int           @default(0)
   points        Int           @default(0)
+  // escalação/tática persistente do manager (aplicada a cada rodada; ajustável a qualquer momento)
+  formation     String        @default("4-4-2")
+  tactics       String        @default("{\"mentality\":0,\"tempo\":0}") // JSON
+  starterIds    String        @default("[]") // JSON: string[] de SquadPlayer.id ([] = escalação automática)
   squad         SquadPlayer[]
-  lineups       Lineup[]
   homeFixtures  Fixture[]     @relation("HomeTeam")
   awayFixtures  Fixture[]     @relation("AwayTeam")
 
@@ -138,16 +141,4 @@ model Fixture {
   events     String? // JSON: [{minute, type, teamId, playerId, playerName}]
 
   @@index([leagueId, round])
-}
-
-model Lineup {
-  id         String @id @default(cuid())
-  team       Team   @relation(fields: [teamId], references: [id], onDelete: Cascade)
-  teamId     String
-  round      Int
-  formation  String @default("4-4-2")
-  starterIds String @default("[]") // JSON: string[] de SquadPlayer.id
-  tactics    String @default("{}") // JSON: {mentality, tempo}
-
-  @@unique([teamId, round])
 }
