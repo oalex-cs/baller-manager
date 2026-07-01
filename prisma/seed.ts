@@ -23,6 +23,9 @@ async function main() {
   const data: DataJson = JSON.parse(fs.readFileSync(dataPath, "utf8"));
 
   console.log("Limpando catálogo...");
+  // remove os saves primeiro (cascata: Team/SquadPlayer/Fixture) para liberar as FKs do catálogo.
+  // OBS: o seed é um reset — recria o catálogo do zero e apaga ligas existentes.
+  await prisma.league.deleteMany();
   await prisma.playerCatalog.deleteMany();
   await prisma.clubCatalog.deleteMany();
   await prisma.competition.deleteMany();

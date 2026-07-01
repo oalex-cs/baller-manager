@@ -70,16 +70,25 @@ Recomendado: **Vercel** (app) + **Neon** (Postgres) — ambos com plano gratuito
 > Observação: no ambiente serverless da Vercel o SQLite não persiste — por isso a produção usa Postgres.
 
 ## Base de dados (fontes e créditos)
-- **Jogadores/atributos:** dataset estilo FC/FIFA (`players_20.csv`) — dados reais de jogador, clube, liga,
-  nação, posição, overall/potencial e atributos. Curado para Top-5 Europa + Brasileirão em
-  `data/players.json` (~113 clubes, ~2.5k jogadores).
+- **Top-5 Europa:** dataset estilo FC/FIFA (`players_20.csv`) — jogador, clube, liga, nação, posição,
+  overall/potencial e atributos. Curado em `data/players.json` via `scripts/build-data.mjs`.
   Fonte: <https://raw.githubusercontent.com/ifrankandrade/data-visualization/main/datasets/players_20.csv>
+- **Brasileirão (20 clubes):** **Sofascore** — nota média de desempenho por jogador na Série A 2026.
+  O **overall é derivado da nota** (com regressão por nº de jogos) em `scripts/build-brasileirao.mjs`;
+  dados brutos em `data/sofascore_brasileirao_2026_raw.txt`. Nomes/posições/notas reais.
 - **Domínio público (referência):** [openfootball](https://github.com/openfootball).
 
+Para regenerar o Brasileirão a partir dos dados brutos:
+```bash
+node scripts/build-brasileirao.mjs && npm run db:seed
+```
+
 ### Limitações conhecidas
-- No dataset FC/FIFA, **alguns nomes do Brasileirão** vêm ofuscados (limitação de licença): atributos,
-  posições e clubes são reais, mas certos nomes são genéricos. As ligas europeias têm nomes reais.
-  Dá para melhorar futuramente com uma base brasileira dedicada.
+- **Brasileirão:** o endpoint de notas do Sofascore não traz nacionalidade/idade/valor, então **a nação
+  fica como "Brasil"** para todos (jogadores estrangeiros não são distinguidos) e idade/valor de mercado
+  são estimativas cosméticas (não afetam a simulação — o motor usa posição + atributos derivados do overall).
+- A distribuição de força dos clubes do Brasileirão é naturalmente equilibrada (liga parelha), o que gera
+  jogos disputados e zebras.
 
 ## Roadmap (profundidade extra)
 Mercado de transferências (lances entre amigos + agentes livres) · janelas de transferência · base/juniores

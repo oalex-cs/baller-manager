@@ -1,0 +1,456 @@
+# Dados brutos raspados do Sofascore (Brasileirão Série A, unique-tournament 325, season 87678 / 2026)
+# Endpoint: /api/v1/team/{id}/unique-tournament/325/season/87678/top-players/overall  (categoria "rating")
+# Formato por jogador: playerId|nome|posicao(G/D/M/F)|notaMedia|jogos
+# Cabecalho de time: @KEY|Nome|ShortCode|sofascoreTeamId
+@PAL|Palmeiras|PAL|1963
+840202|Marlon Freitas|M|7.27|17
+1150391|Vitor Roque|F|7.21|7
+285949|Andreas Pereira|M|7.17|17
+844096|Jhon Arias|M|7.13|13
+220833|Gustavo Gómez|D|7.09|16
+973737|Bruno Fuchs|D|7.07|7
+885179|Paulinho|F|7.04|5
+874729|Murilo|D|7.03|15
+881110|Joaquín Piquerez|D|7.03|6
+34141|Marcelo Lomba|G|7.00|1
+1094179|José Manuel López|F|6.98|17
+973738|Carlos Miguel|G|6.95|17
+1835889|Allan|M|6.94|17
+1106603|Agustín Giay|D|6.89|15
+973533|Emiliano Martínez|M|6.82|6
+1485294|Riquelme Fillipi|F|6.80|2
+152276|Felipe Anderson|M|6.78|13
+1633501|Arthur Gabriel|D|6.76|13
+331397|Lucas Evangelista|M|6.75|16
+1485284|Luis Benedetti|D|6.70|2
+986233|Mauricio|M|6.68|15
+1116665|Jefté|D|6.64|7
+1015733|Ramón Sosa|F|6.59|15
+1597267|Luighi Hanri|F|6.57|7
+984896|Khellven|D|6.56|13
+2057364|Larson|M|6.53|4
+1884646|Luis Pacheco|M|6.50|3
+@FLA|Flamengo|FLA|5981
+874705|Samuel Lino|M|7.25|17
+132874|Jorginho|M|7.25|11
+358548|Léo Pereira|D|7.21|14
+839981|Lucas Paquetá|M|7.18|12
+869643|Léo Ortiz|D|7.18|17
+333587|Giorgian de Arrascaeta|M|7.12|10
+840219|Pedro|F|7.06|17
+840451|Luiz Araújo|M|7.00|11
+1602833|João Victor|D|7.00|1
+876625|Vitão|D|6.92|6
+590262|Erick Pulgar|M|6.91|8
+937937|Gonzalo Plata|M|6.89|10
+1140986|Agustín Rossi|G|6.88|17
+124992|Danilo|D|6.83|4
+311456|Guillermo Varela|D|6.79|14
+84854|Alex Sandro|D|6.78|13
+1145106|Evertton Araujo|M|6.77|13
+856123|Emerson Royal|D|6.74|8
+818473|Ayrton Lucas|D|6.69|9
+877513|Nicolás de la Cruz|M|6.67|10
+386198|Everton|M|6.67|9
+116955|Saúl Ñíguez|M|6.62|6
+590392|Jorge Carrascal|M|6.61|13
+795291|Bruno Henrique|F|6.59|12
+1466084|Wallace Yan|F|6.52|6
+@FLU|Fluminense|FLU|1961
+548030|Luciano Acosta|M|7.25|14
+922566|Nonato|M|7.23|6
+846413|Agustín Canobbio|M|6.99|11
+874739|Jefferson Savarino|M|6.99|15
+962187|Juan Pablo Freytes|D|6.99|15
+1067671|Martinelli|M|6.98|12
+243113|Renê|D|6.95|11
+1087399|John Kennedy|F|6.93|17
+1104068|Hércules|M|6.92|16
+17785|Fábio|G|6.92|18
+928134|Guga|D|6.79|11
+1527129|Jemmes|D|6.75|14
+789960|Yeferson Soteldo|M|6.75|12
+1127439|Guilherme Arana|D|6.75|13
+981374|Kevin Serna|M|6.71|18
+1177404|Facundo Bernal|M|6.69|10
+795773|Samuel Xavier|D|6.65|12
+958382|Ignácio|D|6.63|7
+552686|Otávio|M|6.62|5
+116853|Ganso|M|6.61|12
+839085|Julián Millán|D|6.60|3
+1182504|Rodrigo Castillo|F|6.57|12
+100203|Santiago Moreno|F|6.50|3
+33238|Germán Cano|F|6.48|4
+291723|Alisson|M|6.40|8
+@RBB|Red Bull Bragantino|RBB|1999
+2032806|Davi Gomes|M|7.30|2
+243509|Tiago Volpi|G|7.24|11
+869726|Agustin Sant Anna|D|7.14|7
+911195|Fernando|F|7.11|8
+870556|Juninho Capixaba|D|7.09|16
+1067641|Lucas Barbosa|M|7.08|16
+1170680|Henry Mosquera|M|7.08|14
+551774|Pedro Henrique|D|7.02|11
+844576|Cleiton|G|7.01|7
+1587965|Vinicinho|F|6.89|8
+1174764|Gustavo Marques|D|6.86|16
+1463904|Gustavo Neves|M|6.84|14
+1117597|Alix Vinicius|D|6.81|15
+242052|Gabriel Girotto|M|6.81|16
+979861|Isidro Pitta|F|6.78|17
+1112896|Ignacio Sosa|M|6.69|14
+840150|Matheus Fernandes|M|6.68|11
+950545|Eric Ramires|M|6.65|11
+987589|José Andrés Hurtado|D|6.62|12
+1179171|José Herrera|F|6.59|14
+143846|Eduardo Sasha|F|6.41|14
+@BAH|Bahia|BAH|1955
+810715|David Duarte|D|7.25|11
+840106|Ronaldo|G|7.16|8
+166279|Léo Vieira|G|7.16|16
+145063|Everton Ribeiro|M|7.08|13
+1017264|Luciano Juba|D|7.06|15
+386212|Everaldo|F|6.97|15
+959620|Nicolás Acevedo|M|6.91|15
+1104070|Erick Pulga|F|6.89|17
+1068987|Cristian Olivera|F|6.88|16
+1008832|Caio Alexandre|M|6.85|11
+1117710|Gabriel Xavier|D|6.82|6
+922546|Ademir|F|6.81|17
+874063|Erick|M|6.81|14
+989843|Santiago Ramos Mingo|D|6.81|15
+905461|Rodrigo Nestor|M|6.79|10
+1182233|Mateo Sanabria|M|6.75|11
+927975|Jean Lucas|M|6.74|15
+123223|Willian José|F|6.69|16
+261687|Gilberto|D|6.63|7
+924857|Michel Araújo|M|6.53|12
+@SAO|São Paulo|SAO|1981
+82943|Rafael Tolói|D|7.28|5
+356514|Danielzinho|M|7.08|16
+975118|Sabino|D|7.06|15
+841128|Artur|M|7.03|14
+282557|Luciano|F|7.02|14
+998499|Ferreirinha|M|7.02|13
+338937|Robert Arboleda|D|6.98|6
+905453|Marcos António|M|6.95|12
+797225|Lucas Ramon|D|6.90|12
+33132|Rafael|G|6.77|18
+875402|Alan Javier Franco|D|6.76|13
+1015261|Damián Bobadilla|M|6.76|14
+340519|Jonathan Calleri|F|6.74|16
+149710|Lucas Moura|F|6.74|8
+255873|Cauly|M|6.73|12
+44760|Cédric Soares|M|6.64|8
+335033|Wendell|D|6.62|12
+1120721|Pablo Maia|M|6.61|10
+932937|Enzo Díaz|D|6.51|13
+1002947|Gonzalo Tapia|F|6.48|11
+925072|André Silva|F|6.37|10
+@CAM|Atlético Mineiro|CAM|1977
+870748|Everson|G|7.18|18
+1170954|Victor Hugo|M|7.03|15
+797893|Lyanco|D|6.99|7
+871273|Tomás Cuello|M|6.91|17
+851150|Renan Lodi|D|6.88|17
+831778|Maycon|M|6.86|10
+914487|Ruan|D|6.85|15
+794838|Vitor Hugo|D|6.85|6
+1122552|Alan Minda|F|6.84|9
+147464|Dudu|F|6.82|12
+1464929|Iván Román|D|6.78|6
+822729|Alan Franco|M|6.77|15
+559036|Gustavo Scarpa|M|6.74|10
+1485090|Tomás Pérez|M|6.73|10
+881844|Ángelo Preciado|M|6.73|7
+34705|Hulk|F|6.72|12
+2155474|Mamady Cissé|M|6.70|8
+333275|Junior Alonso|D|6.70|10
+978562|Reinier|M|6.69|14
+241488|Bernard|M|6.69|15
+832708|Mateo Cassierra|F|6.63|14
+913598|Igor Gomes|M|6.56|5
+1046805|Natanael|D|6.35|11
+@COR|Corinthians|COR|1957
+994454|Rodrigo Garro|M|7.11|18
+1396009|Kaio César|F|7.07|6
+124737|Gabriel Paulista|D|7.06|14
+311462|Fabrizio Angileri|D|6.97|6
+115182|André Carrillo|M|6.95|14
+1199261|Breno Bidon|M|6.93|16
+981703|Matheus Bidu|D|6.93|15
+148155|André Ramalho|D|6.92|6
+243181|Gustavo Henrique|D|6.87|15
+950454|Hugo Souza|G|6.77|16
+931540|Matheuzinho|D|6.76|14
+866392|Raniele|M|6.74|16
+795268|Matheus Pereira|M|6.72|11
+828839|Allan|M|6.72|13
+106142|Zakaria Labyad|M|6.69|8
+1916131|Dieguinho|M|6.69|8
+242054|Vitinho|F|6.68|8
+1647612|André Luiz|M|6.66|14
+138833|Memphis Depay|F|6.61|8
+205508|Jesse Lingard|F|6.58|9
+1922597|Gui Negão|F|6.54|5
+905463|Yuri Alberto|F|6.52|14
+866911|Pedro Raul|F|6.50|8
+@CRU|Cruzeiro|CRU|1954
+611876|Gerson|M|7.12|17
+377238|Matheus Pereira|M|7.12|16
+263477|Lucas Romero|M|7.05|12
+1589358|Otávio Costa|G|6.92|5
+2057367|Kauã Moraes|D|6.90|9
+981733|Christian|M|6.87|17
+27756|Cássio|G|6.86|5
+840220|Fabrício Bruno|D|6.84|17
+1482431|Keny Arroyo|M|6.81|15
+954888|Kaio Jorge|F|6.76|12
+912786|Matheus Henrique|M|6.73|17
+25554|Fagner|D|6.71|12
+1112484|Kaiki|D|6.68|16
+817650|Bruno Rodrigues|F|6.62|10
+836070|Luis Sinisterra|F|6.60|6
+247483|Wanderson|M|6.59|14
+1539599|Néiser Villarreal|F|6.59|11
+1105835|Matheus Cunha|G|6.58|9
+245159|Lucas Silva|M|6.54|13
+260077|Lucas Villalba|D|6.47|9
+@BOT|Botafogo|BOT|1958
+1064039|Danilo Santos|M|7.36|12
+870762|Arthur Cabral|F|7.00|15
+881215|Nahuel Ferraresi|D|6.90|14
+1003010|Cristian Medina|M|6.89|11
+221636|Edenilson|M|6.89|15
+1106779|Matheus Martins|F|6.85|15
+801044|Alexander Barboza|D|6.83|12
+1650770|Álvaro Montoro|M|6.79|15
+866736|Raul|G|6.75|8
+249929|Joaquín Correa|F|6.70|6
+158277|Allan|M|6.70|10
+975216|Santiago Rodríguez|M|6.69|10
+914477|Vitinho|D|6.64|15
+84844|Neto|G|6.64|10
+1899902|Jordan Barrera|M|6.60|11
+312110|Alex Telles|D|6.58|15
+1099163|Mateo Ponte|D|6.56|8
+922559|Júnior Santos|F|6.53|9
+2282985|Kadir Barría|F|6.50|8
+215956|Bastos|D|6.35|6
+@VIT|Vitória|VIT|1962
+1644830|Renê Sousa|F|7.29|10
+895650|Erick|M|7.13|16
+982558|Lucas Arcanjo|G|7.04|13
+922575|Gabriel Baralhas|M|6.90|14
+795266|Matheuzinho|M|6.87|16
+1188028|Zé Vitor|M|6.82|9
+931759|Camutanga|D|6.81|8
+794312|Emmanuel Martínez|M|6.79|14
+1650040|Diego Tarzia|M|6.78|12
+871032|Caique Gonçalves|M|6.75|15
+905459|Luan Câncido|D|6.71|10
+1116955|Nathan Mendes|D|6.71|13
+929200|Cacá|D|6.68|12
+975351|Fabricio Santos|F|6.60|8
+980761|Ramon|D|6.59|14
+798127|Marinho|F|6.59|7
+823831|Aitor Cantalapiedra|M|6.51|8
+814723|Renato Kayzer|F|6.49|12
+147467|Gabriel|G|6.00|4
+@INT|Internacional|INT|1966
+989200|Alexandro Bernabei|D|7.10|15
+124997|Alan Patrick|M|7.08|14
+1084963|Braian Aguirre|D|6.98|12
+1106134|Anthoni|G|6.96|7
+925125|Johan Carbonero|F|6.92|17
+995071|Bruno Gomes|D|6.91|18
+978563|Rodrigo Villagra|M|6.86|13
+581060|Sergio Rochet|G|6.83|11
+824152|Ronaldo|M|6.83|8
+881848|Félix Torres|D|6.76|12
+358550|Thiago Maia|M|6.74|10
+879902|Paulinho Paula|M|6.72|13
+982405|Vitinho|M|6.69|17
+128376|Gabriel Mercado|D|6.66|11
+1047204|Matheus Bahia|D|6.65|10
+1106487|Victor Gabriel|D|6.65|15
+345113|Bruno Henrique|M|6.64|15
+560116|Rafael Borré|F|6.63|18
+845433|Bruno Tabata|F|6.58|8
+923948|Alerrandro|F|6.52|17
+@SAN|Santos|SAN|1968
+124712|Neymar|F|7.60|8
+358554|Gabriel Barbosa|F|7.16|12
+1128754|Diogenes|G|7.15|2
+974556|Gabriel Menino|M|6.89|8
+242213|Willian Arão|M|6.85|13
+1159656|Miguelito|M|6.83|8
+244591|João Schmidt|M|6.80|10
+1046501|Moisés|F|6.78|13
+923803|Christian Oliva|M|6.78|12
+922454|Benjamín Rollheiser|M|6.78|14
+329069|Zé Rafael|M|6.78|5
+940699|Adonis Frías|D|6.76|8
+872039|Thaciano|M|6.75|11
+842098|Luan Peres|D|6.73|15
+1656036|Gabriel Bontempo|M|6.71|16
+905448|Gabriel Brazão|G|6.71|16
+949687|Álvaro Barreal|M|6.67|15
+840500|Gonzalo Escobar|D|6.66|12
+840119|Igor Vinícius|D|6.64|13
+826343|Lucas Veríssimo|D|6.61|11
+992093|Lautaro Díaz|F|6.54|8
+835260|Rony|F|6.54|14
+@GRE|Grêmio|GRE|5926
+870787|Marlon|D|7.18|6
+243529|Weverton|G|7.18|17
+1020375|Erick Noriega|M|7.15|13
+358956|Cristian Pavón|M|7.15|16
+794927|Arthur|M|7.06|10
+891920|Carlos Vinícius|F|7.01|17
+1907760|Viery|D|6.95|13
+1105796|Gustavo Martins|D|6.84|11
+901889|Francis Amuzu|M|6.76|16
+339447|Fabián Balbuena|D|6.74|7
+980327|Tetê|F|6.73|14
+31417|Willian|M|6.73|8
+1471214|Leonel Pérez|M|6.71|10
+1895377|Gabriel Mec|M|6.69|14
+989862|Juan Nardoni|M|6.67|11
+974558|José Enamorado|M|6.61|17
+931591|Caio Paulista|D|6.57|7
+976235|Wagner Leonardo|D|6.53|9
+66471|Martin Braithwaite|F|6.51|11
+870804|Dodi|M|6.50|6
+82576|Marcos Rocha|D|6.43|4
+@VAS|Vasco da Gama|VAS|1974
+329303|Thiago Mendes|M|7.24|16
+1160554|Cuiabano|D|7.19|11
+1444694|Cauan Barros|M|6.97|15
+877591|Puma Rodríguez|D|6.88|12
+119159|Philippe Coutinho|M|6.87|3
+1191278|Robert Renan|D|6.83|18
+840291|David|F|6.80|15
+1173373|Johan Rojas|M|6.80|15
+1160386|Andrés Gómez|M|6.79|16
+1021721|Paulo Henrique|D|6.78|12
+595598|Léo Jardim|G|6.77|18
+851285|Nuno Moreira|M|6.75|15
+1105970|Adson|F|6.74|8
+973293|Hugo Moura|M|6.74|11
+839095|Carlos Cuesta|D|6.70|8
+972587|Marino Hinestroza|M|6.68|8
+840398|Tchê Tchê|M|6.65|12
+884980|Brenner|F|6.56|13
+982174|Lucas Piton|D|6.51|13
+1112908|Alan Saldivia|D|6.49|10
+861297|Claudio Spinelli|F|6.39|12
+@MIR|Mirassol|MIR|21982
+925871|Willian Machado|D|7.15|15
+1009030|Igor Formiga|D|7.04|14
+872007|Negueba|F|7.00|9
+867907|Lucas Oliveira|D|6.93|7
+988851|José Aldo|M|6.89|15
+243109|Reinaldo|D|6.87|14
+863297|João Victor|D|6.84|17
+1175760|Denilson|M|6.82|10
+559034|Neto Moura|M|6.80|12
+871015|Alesson|F|6.74|17
+76507|Eduardo|M|6.68|11
+794874|Daniel Borges|D|6.66|5
+795295|Carlos Eduardo|F|6.65|10
+329055|Walter|G|6.64|17
+874723|Shaylon|M|6.59|14
+904297|André Luis|F|6.57|11
+934638|Nathan Fogaça|F|6.55|10
+178407|Gabriel Pires|M|6.54|7
+1048612|Edson Carioca|F|6.52|11
+883207|Antonio Galeano|M|6.45|11
+789100|Tiquinho Soares|F|6.33|7
+@CAP|Athletico Paranaense|CAP|1967
+2672971|Lucas Esquivel|D|7.24|14
+925124|Kevin Viveros|F|7.22|17
+354510|Stiven Mendoza|M|7.01|18
+29735|Luiz Gustavo|M|6.98|13
+981452|Gastón Benavídez|D|6.93|15
+2063956|Arthur Dias|D|6.91|17
+1633871|Claudinho|D|6.90|3
+1941312|Gilberto Junior|D|6.82|5
+166491|Santos|G|6.79|18
+925173|Juan Felipe Aguirre|D|6.74|14
+243651|Jádson|M|6.73|12
+1199277|Leonardo Derik|D|6.72|10
+1546647|Leozinho|F|6.70|5
+974512|Carlos Terán|D|6.69|12
+1485226|João Cruz|M|6.68|12
+1482354|Dudu|M|6.66|13
+1167536|Julimar|F|6.64|13
+1459788|Chiqueti|M|6.61|8
+980580|Juan Portilla|M|6.60|15
+1092354|Bruno Zapelli|M|6.55|15
+2436885|Renan Peixoto Nepomuceno|F|6.50|8
+@CTB|Coritiba|CTB|1982
+937552|Breno Lopes|M|7.30|15
+1507616|Pedro Morisco|G|7.22|4
+1092614|Pedro Rangel|G|7.02|15
+77726|Josué|M|6.96|17
+880204|Jacy Maranhão|D|6.90|15
+1172056|Lucas Ronier|M|6.82|15
+1122737|Joaquín Lavega|M|6.78|17
+378590|Thiago Santos|D|6.73|11
+44691|Maicon|D|6.73|13
+870851|Bruno Melo|D|6.72|16
+1111139|Vini Paulista|M|6.68|18
+925142|Sebastian Gomez|M|6.66|15
+794930|Pedro Rocha|F|6.64|18
+1482361|João Pedro Chermont|D|6.63|11
+931574|Felipe Jonatan|D|6.62|11
+295167|Willian Oliveira|M|6.61|10
+922601|Wallisson Luiz|M|6.61|12
+330057|Tinga|D|6.57|11
+787607|Keno|F|6.53|4
+1124329|Tiago Cóser|D|6.49|15
+995294|Fabinho|F|6.47|7
+@REM|Remo|REM|2012
+933955|Gabriel Taliari|F|7.13|6
+870902|Marcelo Rangel|G|7.06|17
+594428|Patrick|M|6.88|15
+954719|Alef Manga|F|6.86|18
+891792|Duplexe Tchamba|D|6.84|14
+551422|Zé Welison|M|6.81|15
+981350|Leonel Picco|M|6.78|15
+986868|Marcelinho|D|6.73|15
+221206|Marllon|D|6.69|18
+363688|Yago Pikachu|M|6.67|17
+808785|Vitor Bueno|M|6.68|11
+1018779|Jajá|M|6.68|14
+943044|Zé Ricardo|M|6.64|16
+981019|João Lucas|D|6.58|6
+869639|Jáderson|M|6.57|10
+1464528|Kayky Almeida|D|6.53|7
+944459|Mayk|D|6.51|10
+937806|Gabriel Poveda|F|6.49|10
+1086482|Diego Hernández|M|6.47|9
+953736|Matheus Alexandre|D|6.47|7
+362966|João Pedro Silva|F|6.37|6
+@CHA|Chapecoense|CHA|21845
+1015935|Ênio|M|7.11|9
+975319|Camilo|M|6.89|14
+1019157|João Paulo|D|6.87|6
+82680|Giovanni Augusto|F|6.81|10
+850475|Jean Carlos|M|6.79|17
+992025|Neto Pessoa|F|6.78|8
+1122967|Eduardo Doma|D|6.75|15
+1465222|João Vitor|M|6.73|11
+973845|Higor Meritão|M|6.72|11
+846362|Walter Clar|M|6.71|10
+870691|Bruno Pacheco|D|6.67|9
+1120738|Rafael Carvalheira|M|6.66|14
+870329|Marcinho|F|6.62|16
+1546812|Italo|F|6.57|15
+1050353|Maurício Garcez|M|6.56|8
+1105232|Everton|M|6.51|14
+840076|Bruno Leonardo|D|6.50|14
+46620|Yannick Bolasie|F|6.48|14
+942054|Marcos Vinícus|D|6.37|9
+108480|Rafael Santos|G|6.13|4
