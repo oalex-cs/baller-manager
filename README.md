@@ -45,6 +45,19 @@ Regerar a base real a partir do CSV bruto (opcional — o `data/players.json` j�
 node scripts/build-data.mjs caminho/para/players.csv
 ```
 
+## Painel Admin (`/admin`)
+Painel restrito para **você** curar o catálogo (competições, clubes, jogadores) de forma visual:
+editar **nacionalidades, valores, atributos, posições, idade e overall**, fazer **transferências**
+(mover jogador entre clubes), **adicionar/remover** jogadores e **apagar ligas** (saves).
+
+- Acesso protegido pela variável de ambiente **`ADMIN_KEY`** (defina uma chave forte). Sem ela, o painel
+  fica desativado. O login guarda um cookie de sessão assinado (HMAC); toda rota `/api/admin/*` exige ele.
+- As edições valem para o **catálogo** — ou seja, para as **próximas ligas** criadas. Ligas já em andamento
+  mantêm o snapshot do momento em que começaram.
+- O OVR do clube é **recalculado automaticamente** (média dos 14 melhores) ao editar/transferir jogadores.
+
+Acesse em `/admin` (ex.: `http://localhost:3000/admin`) e informe a `ADMIN_KEY`.
+
 ## Deploy (online, para jogar à distância)
 Recomendado: **Vercel** (app) + **Neon** (Postgres) — ambos com plano gratuito.
 
