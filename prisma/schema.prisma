@@ -1,6 +1,7 @@
 // Craque Manager — schema Prisma
-// Portável: SQLite no dev (file:./dev.db) e Postgres/Neon no deploy.
-// Para produção, troque o provider para "postgresql" e rode `prisma db push`.
+// Banco: PostgreSQL (Neon/Vercel Postgres) — usado em dev e produção.
+// DATABASE_URL vem do ambiente (.env local; env var na Vercel).
+// (Para dev offline com SQLite, troque provider para "sqlite" e DATABASE_URL para "file:./dev.db".)
 // Sem listas escalares nem enums nativos; blobs JSON ficam como String (JSON.parse/stringify no app).
 
 generator client {
@@ -8,7 +9,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
