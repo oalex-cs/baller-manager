@@ -58,29 +58,31 @@ editar **nacionalidades, valores, atributos, posições, idade e overall**, faze
 
 Acesse em `/admin` (ex.: `http://localhost:3000/admin`) e informe a `ADMIN_KEY`.
 
-## Deploy (online, para jogar à distância)
-Recomendado: **Vercel** (app) + **Neon** (Postgres) — ambos com plano gratuito.
+## Deploy (Vercel + Vercel Postgres)
+O schema já usa **PostgreSQL** (`provider = "postgresql"`). Passo a passo:
 
-1. **Banco (Neon):** crie uma conta em [neon.tech](https://neon.tech), crie um projeto e copie a
-   **connection string** (`postgresql://...`).
-2. **Troque o provider para Postgres** em `prisma/schema.prisma`:
-   ```prisma
-   datasource db {
-     provider = "postgresql"   // era "sqlite"
-     url      = env("DATABASE_URL")
-   }
-   ```
-3. **Aplique o schema e semeie o Neon** (localmente, apontando para o banco novo):
+1. **GitHub:** crie um repositório (privado) e suba o código:
    ```bash
-   # PowerShell
-   $env:DATABASE_URL="postgresql://...neon..."; npm run db:push; npm run db:seed
+   git remote add origin https://github.com/<voce>/<repo>.git
+   git push -u origin master
    ```
-4. **Deploy (Vercel):** importe o repositório em [vercel.com/new](https://vercel.com/new), adicione a
-   variável de ambiente **`DATABASE_URL`** (a mesma do Neon) e faça o deploy. O `postinstall` já roda
-   `prisma generate` no build.
-5. Abra a URL da Vercel, crie a liga e mande o link para os amigos. 🎉
+2. **Vercel — importar:** em [vercel.com/new](https://vercel.com/new), importe o repositório
+   (framework Next.js é detectado automaticamente) e faça o primeiro deploy.
+3. **Banco (Vercel Postgres):** no projeto → aba **Storage** → **Create Database** → **Postgres** →
+   conecte ao projeto. A Vercel injeta as variáveis de conexão. Garanta que exista uma
+   env var **`DATABASE_URL`** com a *connection string* (se a Vercel criar com outro nome, ex.
+   `POSTGRES_PRISMA_URL`, adicione `DATABASE_URL` com esse mesmo valor).
+4. **Env var do admin:** em **Settings → Environment Variables**, adicione **`ADMIN_KEY`** (chave forte).
+5. **Criar tabelas + semear** (uma vez, do seu PC apontando para o banco da Vercel):
+   ```bash
+   # PowerShell — cole a connection string do Vercel Postgres:
+   $env:DATABASE_URL="postgresql://...";  npm run db:push;  npm run db:seed
+   ```
+6. **Redeploy** na Vercel (para aplicar as env vars) e abra a URL. Crie a liga e mande o link. 🎉
 
-> Observação: no ambiente serverless da Vercel o SQLite não persiste — por isso a produção usa Postgres.
+> O `postinstall` roda `prisma generate` no build da Vercel. No serverless o SQLite não persiste —
+> por isso a produção usa Postgres. Se o `db push` reclamar de pooling, use a connection string
+> **direct/unpooled** só para o push/seed.
 
 ## Base de dados (fontes e créditos)
 - **Top-5 Europa:** dataset estilo FC/FIFA (`players_20.csv`) — jogador, clube, liga, nação, posição,
